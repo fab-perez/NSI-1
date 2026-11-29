@@ -2,7 +2,7 @@
 
 ## Représentation en machine et dépassement
 
-En Python, le type `int` permet de représenter des nombre entiers de taille arbitraire (*Big Integers*) sans limite de taille. Lorsqu'on stocke un entier dans une variable, Python alloue dynamiquement un nombre de bits suffisants pour le représenter en mémoire. Cela permet d'effectuer des calculs avec des nombres entiers extrêmement grands, limités uniquement par la mémoire disponible sur l'ordinateur.
+En Python, le type `int` permet de représenter des nombre entiers de taille arbitraire (*Big Integers*) sans limite de taille. Lorsqu'on stocke un entier dans une variable, Python alloue dynamiquement un nombre de bits suffisant pour le représenter en mémoire. Cela permet d'effectuer des calculs avec des nombres entiers extrêmement grands, limités uniquement par la mémoire disponible sur l'ordinateur.
 
 ``` py
 >>> 2**100
@@ -18,7 +18,7 @@ L'utilisation d'une taille fixe pose le problème du **dépassement** (*overflow
 
 Prenons l'exemple d'une addition de deux entiers naturels stockés sur 8 bits : $150+150=300$. L'ordinateur effectue une somme en binaire équivalente, 1001 0110 + 1001 0110, mais le résultat comporte 9 bits à cause de la retenue : 1 0010 1100. Cela dépasse la capacité de stockage de 8 bits, le premier bit est alors ignoré et l'ordinateur ne garde que les 8 derniers bits, 0010 1100, c'est-à-dire 44 ce qui est bien sûr faux ! 
 
-Même si certains langages informatiques offrent des types d'entiers *Big Integer* équivalents à `int` en Python qui offrent l'avantage d'éliminer les erreurs de dépassement, les opérations sont plus lentes que les opérations natives d'un processeur sur des entiers tailles fixes et il n'est pas toujours intéressant de les utiliser. Il est souvent préférable de comprendre le nombre de bits utilisés et de choisir un type d'entier adapté à la taille des nombres manipulés.
+Même si certains langages informatiques offrent des types d'entiers *Big Integer* équivalents à `int` en Python qui offrent l'avantage d'éliminer les erreurs de dépassement, les opérations sont plus lentes que les opérations natives d'un processeur sur des entiers de tailles fixes et il n'est pas toujours intéressant de les utiliser. Il est souvent préférable de comprendre le nombre de bits utilisés et de choisir un type d'entier adapté à la taille des nombres manipulés.
 
 
 ## Nombres de bits
@@ -137,7 +137,7 @@ Autrement dit, on code un nombre négatif en binaire en ajoutant $2^n$ à sa val
 
 [^2.1]: D'où le nom « complément à 2 puissance n », tronqué en « complément à 2 ».
 
-On observe immédiatement un premier avantage du complément à 2 : il permet d'identifier directement le signe d'un nombre juste avec son premier bit :  $0$ pour les nombres positifs, $1$ pour les négatifs. Ce premier bit est appelé « **bit de signe** ».
+On observe immédiatement un premier avantage du complément à 2 : il permet d'identifier directement le signe d'un nombre juste avec son premier bit :  0 pour les nombres positifs, 1 pour les négatifs. Ce premier bit est appelé « **bit de signe** ».
 
 On peut toujours représenter $2^n$ nombres entiers relatifs sur n bits avec le complément à 2, mais à la différence des nombres positifs, les entiers représentés vont de $−2^{n-1}$ à $2^{n-1} - 1$.
 
@@ -188,7 +188,7 @@ Par exemple, calculons −5 + 2 comme le ferait un ordinateur sur 4 bits :
 
 ### Encoder un entier négatif sur n bits
 
-Pour encoder un nombre négatif sur n bits, la machine effectue un calcul directement au niveau des bits pour ajouter $2^n$ à une valeur en complément à 2.
+Pour encoder un nombre négatif sur n bits, la machine effectue un calcul directement au niveau des bits pour lui ajouter $2^n$ en complément à 2.
 
 
 Observons d'abord ce qu'il se passe quand on inverse les bits d'un nombre binaire. C'est le « **complément à 1** » :
@@ -198,7 +198,7 @@ Observons d'abord ce qu'il se passe quand on inverse les bits d'un nombre binair
 
 On constate facilement qu'en ajoutant un nombre binaire à son complément à 1, le résultat est toujours un nombre binaire composé uniquement de 1 : $111...111_2$, autrement dit à $-1_{10}$.
 
-On en déduit, qu'en ajoutant 1 au complément à 1 d'un nombre binaire $x$ on obtient l'opposé de $x$, c'est-à-dire $-x$. C'est le « **complément à 2** »[^2.2] !
+On en déduit, qu'en ajoutant 1 au complément à 1 d'un nombre binaire $n$ on obtient son opposé, c'est-à-dire $-n$. C'est le « **complément à 2** »[^2.2] !
 
 - $5_{10}$  s'écrit 0101 en binaire sur 4 bits. Son complément à 1 est 1010,  son complément à 2 est 1011. On peut vérifier que 0101 + 1011 = 0000 sur 4 bits (le 1 au début disparait), 1011 est bien l'opposé de 5, c'est-àdire $-5_{10}$
 - $42_{10}$ s'écrit 0010 1010 en binaire  sur 8 bits. Son complément à 1 est 1101 0101, son complément à 2 est 1101 0110. On peut vérifier que 0010 1010 + 1101 0110 = 0000 0000 sur 8 bits (le 1 au début disparait), 1101 0110 est bien l'opposé de 42, c'est-à-dire $-42_{10}$.

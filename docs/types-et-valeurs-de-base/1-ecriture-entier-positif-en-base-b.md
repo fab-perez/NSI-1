@@ -2,7 +2,7 @@
 
 ## Système décimal ou base 10
 
-Dans le système décimal que l'on utilise tous les jours, les nombres sont écrit à l'aide des 10 chiffres bien connus : 0, 1, 2, 3, 4, 5, 6, 7, 8 et 9. 
+Dans le système décimal que l'on utilise tous les jours, les nombres sont écrits à l'aide des 10 chiffres bien connus : 0, 1, 2, 3, 4, 5, 6, 7, 8 et 9. 
 
 C'est la position d'un chiffre dans un nombre qui indique son importance, ou **poids**, dans ce nombre. Par exemple, le nombre qui s'écrit 2083 est égal à 2 milliers plus 8 dizaines plus 3 unités. Il n'est pas égal au nombre 8320, même s'il s'écrit avec les mêmes chiffres 0, 2, 8 et 3.
 
@@ -103,7 +103,7 @@ On a obtenu le chiffre 2.  Le quotient est 0, inutile de continuer les divisions
 
 Noter qu'on a obtenu les chiffres de l'écriture décimale de 2083, mais :warning: en commençant par le dernier chiffre, il faut donc les lire de droite à gauche pour retrouver 2083.
 
-On peut traduire cet algorithme en Python, par exemple pour écrire une fonction `etoile` qui renvoie une chaîne de caractère composées de tous les chiffres d'un nombre entier `n` suivis d'une étoile.
+On peut traduire cet algorithme en Python, par exemple pour écrire une fonction `etoile` qui renvoie une chaîne de caractères composées de tous les chiffres d'un nombre entier `n` suivis d'une étoile.
 
 ``` py
 def etoile(n):
@@ -258,7 +258,7 @@ Traduisons cela en Python. Pour plus de simplicité, on peut parcourir la chaîn
 ``` py
 def bin_to_dec(n):
     """ str -> int
-	Renvoie l'écriture décimale de la chaine de caractère n représentant un nombre binaire
+	Renvoie l'écriture décimale de la chaine de caractères n représentant un nombre binaire
 	"""
     dec = 0
     for i in range(len(n)):
@@ -267,21 +267,24 @@ def bin_to_dec(n):
 ```
 
 
-![Fonction bin_to_dec avec multiplications successives par 2](assets/1-bin-to-dec-2-light-mode.png#only-light){width=25% align=right}
-![Fonction bin_to_dec avec multiplications successives par 2](assets/1-bin-to-dec-2-dark-mode.png#only-dark){width=25% align=right}
-
-La correspondance entre la position d'un bit (`-i-1`) dans la chaîne de caractère `n` et la puissance de 2 associée (`i`) est source d'erreur. Une autre façon de programmer cette même fonction consiste à additionner les bits de gauche à droite avec des multiplications successives par 2 : 
+La correspondance entre la position d'un bit (`-i-1`) dans la chaîne de caractères `n` et la puissance de 2 associée (`i`) est source d'erreur. Une autre façon de programmer cette même fonction consiste à additionner les bits de gauche à droite avec des multiplications successives par 2 : 
 
 ``` py
 def bin_to_dec(n):
     """ str -> int
-	Renvoie l'écriture décimale de la chaine de caractère n représentant un nombre binaire
+	Renvoie l'écriture décimale de la chaine de caractères n représentant un nombre binaire
 	"""
     dec = 0
     for bit in n:
 	    dec = 2 * dec + int(bit)
 	return dec
 ```
+
+![Fonction bin_to_dec avec multiplications successives par 2](assets/1-bin-to-dec-2-light-mode.png#only-light){width=25% align=right}
+![Fonction bin_to_dec avec multiplications successives par 2](assets/1-bin-to-dec-2-dark-mode.png#only-dark){width=25% align=right}
+
+
+
 Si `n` est une chaîne de caractères représentant un nombre de 4 bits, au final le premier bit sera bien multiplié par $2^3$, le deuxième bit par  $2^2$, le troisième par $2$ et le dernier sera rajouté tel quel à `dec` sans être multiplié.
 
 En Python, les nombres binaires s'écrivent avec le préfixe ```0b``` et l'équivalent en décimal est affiché automatique dans la console :
@@ -479,7 +482,7 @@ On obtient encore un bit 1.  Le quotient est 0, inutile de continuer les divisio
 ![Divisions euclidiennes successives de 13 par 2](assets/1-13-divise-par-2-5-dark-mode.png#only-dark){width=25% align=right}
 
 
-On a obtenu les bits de l'écriture binaire de $13_{10}$, mais :warning: en commençant par le dernier bit, il faut les lire de droite à gauche pour trouver $1101_2$.
+On a obtenu les bits de l'écriture binaire de $13_{10}$, mais :warning: en commençant par le dernier bit, il faut donc les lire à rebours pour trouver $1101_2$.
 
 
 !!! question "Exercice corrigé" 
@@ -541,7 +544,7 @@ def dec_to_bin(n):
 
 #### Fonction Python `bin`
 
-En Python, il existe bien sûr une fonction `bin` qui permet d'écrire un nombre décimal en binaire, mais il est souvent interdit de l'utiliser dans le cadre de NSI :
+En Python, il existe bien sûr une fonction `bin` qui permet d'écrire un nombre décimal en binaire, mais il est interdit de l'utiliser dans beaucoup d'exercices de NSI :
 
 ``` py
 >>> bin(13)
@@ -777,7 +780,7 @@ La traduction en Python est la même que pour le binaire, seulement il faut util
 ``` py
 def hex_to_dec(n):
     """ str -> int
-	Renvoie l'écriture décimale de la chaine de caractère n représentant un nombre hexadécimal
+	Renvoie l'écriture décimale de la chaine de caractères n représentant un nombre hexadécimal
 	"""
 	dec = 0
     for chiffre in n:
@@ -856,14 +859,14 @@ On obtient le chiffre hexadécimal 0. Continuons avec 11. Le reste de la divisio
 >>> 11 // 16
 0
 ```
-On a obtenu le dernier chiffre hexadécimal, c'est B (11 en décimal).  Le quotient est 0, inutile de continuer les divisions, tous les chiffres hexadécimaux ont été trouvés.
+On obtient le chiffre hexadécimal B, ou 11 en décimal.  Le quotient est 0, inutile de continuer les divisions, tous les chiffres hexadécimaux ont été trouvés.
 
 
 ![Divisions euclidiennes successives de 45269 par 16](assets/1-45269-divise-par-16-5-light-mode.png#only-light){width=25% align=right}
 ![Divisions euclidiennes successives de 45269 par 16](assets/1-45269-divise-par-16-5-dark-mode.png#only-dark){width=25% align=right}
 
 
-On a obtenu les chiffres hexadécimaux de l'écriture binaire de $45269_{10}$, mais :warning: de gauche à droite, il faut donc les lire de droite à gauche pour trouver $B0D5_{16}$.
+On a obtenu les chiffres de l'écriture hexadécimale de $45269_{10}$, mais :warning: en commençant par le dernier chiffre, il faut donc les lire à rebours pour trouver $B0D5_{16}$.
 
 
 !!! question "Exercice corrigé" 
@@ -883,7 +886,7 @@ On a obtenu les chiffres hexadécimaux de l'écriture binaire de $45269_{10}$, m
 
 
 
-La traduction en Python est la même que pour le binaire, seulement il faut écrire les restes en chiffres hexadécimaux, par exemple en utilisant un dictionnaire Python[^1.5] ou une chaîne de caractères `mapping = '0123456789ABCDEF'` permettant de passer d'un nombre décimal au chiffre hexadécimal correspondant. Avec les indices de position dans une chaîne de caractère, `mapping[0]` renvoie `'0'`, `mapping[1]` renvoie `'1'`, ...`mapping[10]` renvoie `'A'`, ... et `mapping[15]` renvoie `'F'`
+La traduction en Python est la même que pour le binaire, seulement il faut écrire les restes en chiffres hexadécimaux, par exemple en utilisant un dictionnaire Python[^1.5] ou une chaîne de caractères `mapping = '0123456789ABCDEF'` permettant de passer d'un nombre décimal au chiffre hexadécimal correspondant. Avec les indices de position dans une chaîne de caractères, `mapping[0]` renvoie `'0'`, `mapping[1]` renvoie `'1'`, ...`mapping[10]` renvoie `'A'`, ... et `mapping[15]` renvoie `'F'`
 
 [^1.5]: On crée un dictionnaire `mapping = {0: '0', 1: '1', 2: '2', 3: '3', 4: '4', 5: '5', 6: '6', 7: '7', 8: '8', 9: '9', 10: 'A', 11: 'B', 12: 'C', 13: 'D', 14: 'E', 15: 'F'}` qui associe chaque valeur décimale à son chiffre hexadécimal correspondant, puis on utilise  `mapping[n % 16]` dans la fonction.
 
@@ -1129,21 +1132,21 @@ En utilisant les restes de divisions successives par $3$, en remontant à partir
 	
 
 ??? Success "Réponse"
-	Notons que H en base 19 est égal à 17 en base 10 ($A_{19}=10_{10}$, $B_{19}=11_{10}$, ..., $G_{19}=16_{10}$, et $H_{19}=14_{10}$).
+	Notons que H en base 19 est égal à 17 en base 10 ($A_{19}=10_{10}$, $B_{19}=11_{10}$, ..., $G_{19}=16_{10}$, et $H_{19}=17_{10}$).
 
 	On peut alors calculer : 
-	$7H3_{19} = 7 \times 19^2 +  17 \times 19^1 3 \times 19^0 = 2853_{10} $
+	$7H3_{19} = 7 \times 19^2 +  17 \times 19^1 3 \times 19^0 = 2853_{10}$
 
 	
 	
 
 
 
-En Python, la fonction `int()` permet de convertir une chaîne de caractère en précisant la base avec le paramètre par mot clé `base`. 
+En Python, la fonction `int()` permet de convertir en base 10 une chaîne de caractères en précisant la base (par défaut 10). 
 
-Exemple 6103 en base 7 est égal à 2110 en base 10 : 
+Exemple : 6103 en base 7 est égal à 2110 en base 10 : 
 
 ``` py
->>> int('6103', base=7)
+>>> int('6103', 7)
 2110
 ```
