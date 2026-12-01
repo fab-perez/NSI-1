@@ -1,7 +1,7 @@
 # Dictionnaires (type `dict`)
 
 !!! abstract "Cours" 
-    Un **dictionnaire** est un ensemble **non-ordonné**[^3.1] d'éléments sous la forme **clé-valeur**, qui peuvent être **modifiés**. On dit que le type est « muables » [^3.2].
+    Un **dictionnaire** est un ensemble **non-ordonné**[^3.1] d'éléments sous la forme **clé-valeur**, qui peuvent être **modifiés**. On dit que c'est un type « muable » [^3.2].
 
     En Python les dictionnaires sont du type `dict`.
 

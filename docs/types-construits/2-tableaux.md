@@ -1,7 +1,7 @@
 ﻿# Tableaux (type `list`)
 
 !!! abstract "Cours" 
-    Un **tableau** est une suite **ordonnée** d'éléments qui peuvent être **modifiés**. On dit que le type est « muable »[^2.1].
+    Un **tableau** est une suite **ordonnée** d'éléments qui peuvent être **modifiés**. On dit que c'est un type « muable »[^2.1].
 
     En Python, les tableaux sont du type `list`. Par abus de langage, on francise le terme en « **liste** » pour désigner un tableau Python.[^2.2]
 
