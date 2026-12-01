@@ -1,7 +1,7 @@
 # p-uplets (type `tuple`)
 
 !!! abstract "Cours" 
-    Un **p-uplet** (ou n-uplet) est une suite **ordonnée** d'éléments qui ne peuvent **pas être modifiés** (immuables[^1.1] ).
+    Un **p-uplet** (ou n-uplet) est une suite **ordonnée** d'éléments qui ne peuvent **pas être modifiés**. On dit que le type est « immuables »[^1.1].
 
     En Python les p-uplets sont du type `tuple`.
 
@@ -12,7 +12,7 @@ Deux éléments ensembles forment un couple, trois éléments un triplet, quatre
 
 ## Création
 
-Un p-uplet est déclaré par une suite de valeurs, séparées par des virgules, et le tout encadré par des parenthèses “`( )`”. Il peut contenir des valeurs de types différents.
+Un p-uplet est déclaré par une suite de valeurs, séparées par des virgules, et le tout encadré par des parenthèses «`( )`». Il peut contenir des valeurs de types différents.
 
 ``` py
 >>> p = (1, 2.5, 'hello', True)

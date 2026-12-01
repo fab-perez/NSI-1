@@ -1,7 +1,7 @@
 ﻿# Tableaux (type `list`)
 
 !!! abstract "Cours" 
-    Un **tableau** est une suite **ordonnée** d'éléments qui peuvent être **modifiés** (muables[^2.1]).
+    Un **tableau** est une suite **ordonnée** d'éléments qui peuvent être **modifiés**. On dit que le type est « muable »[^2.1].
 
     En Python, les tableaux sont du type `list`. Par abus de langage, on francise le terme en « **liste** » pour désigner un tableau Python.[^2.2]
 
@@ -12,9 +12,9 @@
 
 ##	Création
 
-Un tableau est déclaré par une série de valeurs séparées par des virgules, et le tout **encadré par des crochets** “`[ ]`”. Il contient des éléments du même type (selon le programme de 1ere[^2.3])  .
+Un tableau est déclaré par une série de valeurs séparées par des virgules, et le tout **encadré par des crochets** «`[ ]`». Il contient des éléments du même type (selon le programme de 1ere[^2.3])  .
 
-[^2.3]: Le type `list` de Python offre plus de possibilité qu'un tableau et notamment peut contenir des éléments de types différents (y compris d'autres tableaux).
+[^2.3]: Le type `list` de Python offre plus de possibilités qu'un tableau et notamment peut contenir des éléments de types différents (y compris d'autres tableaux).
 
 ``` py
 >>> t = [1, 2, 3, 4]
@@ -30,13 +30,13 @@ Un tableau est déclaré par une série de valeurs séparées par des virgules, 
 Il est possible de créer un tableau vide :
 
 ``` py
-t_vide = []      # Creation d'un tableau vide
+t_vide = []      # Création d'un tableau vide
 ```
 
 ou un tableau contenant un seul élément :
 
 ``` py
-t_1_elem = [5] # Creation d'un tableau avec un seul element
+t_1_elem = [5] # Creation d'un tableau avec un seul élément
 ```
 
 ## Fonction `len()`
@@ -52,7 +52,7 @@ La fonction `len()` renvoie la longueur d'un tableau, c'est-à-dire le nombre d'
 
 ## Accès aux éléments
 
-Comme pour les chaines de caractères et les p-uplets, les éléments d'un tableau `t` sont indexés à partir de `0` jusqu'à `len(t)` **exclus**, c'est-à-dire le dernier élément est en position `len(t) - 1`. Il est possible d’accéder aux éléments par leur index entre crochets. 
+Comme pour les chaînes de caractères et les p-uplets, les éléments d'un tableau `t` sont indexés à partir de `0` jusqu'à `len(t)` **exclus**, c'est-à-dire le dernier élément est en position `len(t) - 1`. Il est possible d’accéder aux éléments par leur indice entre crochets. 
 
 
 ``` py
@@ -61,10 +61,10 @@ Comme pour les chaines de caractères et les p-uplets, les éléments d'un table
 'b'
 ```
 
-:warning: Le premier élément est à l'index 0.
+:warning: Le premier élément est à l'indice 0.
 
 
-Comme pour les p-uplets, on peut utiliser des indices négatifs, le dernier élément à l'indice `-1`, l'avant-dernier `-2`, etc.
+Comme pour les p-uplets, on peut utiliser des indices négatifs, le dernier élément à pour indice `-1`, l'avant-dernier `-2`, etc.
 
 ``` py
 >>> t = ['a', 'b', 'c', 'd', 'e', 'f']
@@ -74,9 +74,9 @@ Comme pour les p-uplets, on peut utiliser des indices négatifs, le dernier él�
 'd'
 ```
 
-L'accès à une partie d'un tableau (une « tranche ») se fait sur le modèle `t[début:fin]` [^2.4] pour récupérer tous les éléments, entre les positions `debut` (inclus) et `fin` (**exclu**). 
+L'accès à une partie d'un tableau (une « tranche ») se fait sur le modèle `t[debut:fin]` pour récupérer tous les éléments, entre les positions `debut` (inclus) et `fin` (**exclu**). 
 
-[^2.4]: Il est aussi possible de préciser un `pas` sur le modèle `t[début:fin:pas]`. 
+
 
 
 ``` py
@@ -104,7 +104,7 @@ On peut aussi avoir un troisième paramètre dans une tranche pour indiquer un p
 ``` py
 >>> t = ['a', 'b', 'c', 'd', 'e', 'f']
 >>> t[1:5:2]
-['b', 'd' ]
+['b', 'd']
 ```
 
 ... ce qui donne la célèbre formule pour inverser l'ordre des éléments d'un tableau (ou d'une chaîne de caractères) :
@@ -124,7 +124,7 @@ Il est aussi possible de disperser, ou « déballer », un tableau en affectant 
 Le mot-clé `in` permet de vérifier si un élément `elem` est présent dans un tableau `t`,  `elem in t` renvoie un booléen :
 
 ``` py
->>> t = [1, 3 ,8]
+>>> t = [1, 3, 8]
 >>> 3 in t
 True
 >>> 4 in t
@@ -135,7 +135,7 @@ De façon très similaire aux p-uplets, le mot-clé `in` permet aussi d'écrire 
 
 
 === "Avec une boucle non bornée `while`"
-    Il faut gérer l'indice de boucle `i` pour qu'il parcourt toutes les positions des valeurs de `t`, c'est-à-dire l'initialiser à `0` puis l'incrémenter à chaque passage dans la boucle (`i = i + 1`) jusqu'à ce qu'il dépasse `len(t) - 1`.  `t[i]` permet d'accéder à la valeur du tableau qui se trouve à la position `i`.
+    Il faut gérer l'indice de boucle `i` pour qu'il parcoure toutes les positions des valeurs de `t`, c'est-à-dire l'initialiser à `0` puis l'incrémenter à chaque passage dans la boucle (`i = i + 1`) jusqu'à ce qu'il dépasse `len(t) - 1`.  `t[i]` permet d'accéder à la valeur du tableau qui se trouve à la position `i`.
 
     ``` py
     >>> t = [1, 3, 8]
@@ -187,11 +187,11 @@ La boucle `for elem in t` est plus simple pour parcourir les valeurs d'un tablea
 
 ### Modifier un élément
 
-À la différence des chaines de caractères et p-uplets, il est possible de modifier la valeur d'un élément dans un tableau :
+À la différence des chaînes de caractères et p-uplets, il est possible de modifier la valeur d'un élément dans un tableau :
 
 ``` py
 >>> animaux = ['girafe', 'tigre', 'singe', 'souris']
->>> animaux[2]= "lion"
+>>> animaux[2] = "lion"
 >>> animaux
 ['girafe', 'tigre', 'lion', 'souris']
 ``` 
@@ -203,7 +203,7 @@ Deux opérations sont possibles, l'addition et la multiplication :
 
 - L'opérateur d'addition « `+` » **concatène** (assemble) deux tableaux.
 
-- L'opérateur de multiplication « ` * `» entre un nombre entier et une tableau **duplique** (répète) plusieurs fois les éléments dans un nouveau tableau. 
+- L'opérateur de multiplication « `*`» entre un nombre entier et un tableau **duplique** (répète) plusieurs fois les éléments dans un nouveau tableau. 
 
 
 ``` py
@@ -217,45 +217,47 @@ Deux opérations sont possibles, l'addition et la multiplication :
 
 ###	Ajouter de nouveaux éléments
 
-Il existe plusieurs méthodes pour ajouter des éléments à un tableau `t`:
+Il existe plusieurs méthodes pour ajouter des éléments d'un tableau `t`:
 
-- `t.append(x)` ajoute un élément `x` à la fin d'un tableau `t`.
-  ``` py
-  >>> t = [1, 2, 3]
-  >>> t.append(4)
-  >>> t
-  [1, 2, 3, 4]
-  ```
+-   `t.append(x)` ajoute un élément `x` à la fin d'un tableau `t`.
+    ``` py
+    >>> t = [1, 2, 3]
+    >>> t.append(4)
+    >>> t
+    [1, 2, 3, 4]
+    ```
 
-- `t.insert(i, x)` insère un élément `x` à la position donnée par l'indice `i`. `i` est la position de l'élément courant avant lequel l'insertion doit s'effectuer.  	
-   ``` py
-   >>> t = ['a', 'b', 'd']
-   >>> t.insert(2, 'c')
-   >>> t
-   ['a', 'b', 'c', 'd']
-   ```
+-   `t.insert(i, x)` insère un élément `x` à la position donnée par l'indice `i`. `i` est la position de l'élément courant avant lequel l'insertion doit s'effectuer.  	
+    ``` py
+    >>> t = ['a', 'b', 'd']
+    >>> t.insert(2, 'c')
+    >>> t
+    ['a', 'b', 'c', 'd']
+    ```
 
-- `t.extend(autretableau)` étend un tableau `t` en lui ajoutant tous les éléments de `autretableau`.
-   ``` py
-   >>> t = [1, 2, 3]
-   >>> t.extend([4, 5, 6])
-   >>> t
-   [1, 2, 3, 4, 5, 6]
-   ```
+-   `t.extend(autretableau)` étend un tableau `t` en lui ajoutant tous les éléments de `autretableau`.
+    ``` py
+    >>> t = [1, 2, 3]
+    >>> t.extend([4, 5, 6])
+    >>> t
+    [1, 2, 3, 4, 5, 6]
+    ```
 
-   :warning: Ne pas confondre `.append()` (ajouter un élément) et `.extend()` (étendre un tableau). Si on utilise `append` avec un tableau on obtient un tableau de tableaux !
-   ``` py
-   >>> t.append([4, 5, 6])
-   >>> t
-   [1, 2, 3, [4, 5, 6]]
-   ```
+    :warning: Ne pas confondre `.append()` (ajouter un élément) et `.extend()` (étendre un tableau). Si on utilise `append` avec un tableau on obtient un tableau de tableaux !
+
+    ``` py
+    >>> t = [1, 2, 3]
+    >>> t.append([4, 5, 6])
+    >>> t
+    [1, 2, 3, [4, 5, 6]]
+    ```
 
 
 ###	Supprimer des éléments
 
 Il existe plusieurs méthodes pour supprimer des éléments à un tableau `t`:
 
-- `t.remove(x)` supprime le premier élément dont la valeur est égale à `x`. Si le tableau  contient plusieurs fois la valeur `x`, seule la première occurrence trouvée est supprimée :
+-   `t.remove(x)` supprime le premier élément dont la valeur est égale à `x`. Si le tableau  contient plusieurs fois la valeur `x`, seule la première occurrence trouvée est supprimée :
 
     ``` py
     >>> t = [12, 13, 14, 15]
@@ -264,7 +266,7 @@ Il existe plusieurs méthodes pour supprimer des éléments à un tableau `t`:
     [12, 14, 15]
     ```
 
-- `t.pop(i)` supprime l'élément situé à la position `i` et le renvoie en valeur de retour. Si aucune position n'est spécifiée, `t.pop()` supprime et renvoie le dernier élément du tableau :
+-   `t.pop(i)` supprime l'élément situé à la position `i` et le renvoie en valeur de retour. Si aucune position n'est spécifiée, `t.pop()` supprime et renvoie le dernier élément du tableau :
 
     ``` py
     >>> t = ['a', 'b', 'c', 'd', 'e']
@@ -274,21 +276,25 @@ Il existe plusieurs méthodes pour supprimer des éléments à un tableau `t`:
     ['a', 'b', 'c', 'd']
     ```
 
-- L'instruction `del`[^2.5]  permet aussi de supprimer un élément du tableau :
+-   `t.clear()` supprime tous les éléments du tableau.
+
+
+-   L'instruction `del`[^2.5]  permet aussi de supprimer un élément du tableau :
     ```py 
     >>> t = [1, 2, 3, 4, 5]
     >>> del t[3]
     >>> t
     [1, 2, 3, 5]	
     ```
+    
     Ou encore le tableau entier avec l'instruction `del t`, alors la variable `t` n'existe plus.
 
     ``` py
     >>> del t
     >>> t
     Traceback (most recent call last):
-      File "<stdin>", line 1, in <module>
-      NameError: name ' tu ' is not defined
+    File "<stdin>", line 1, in <module>
+    NameError: name 't' is not defined
     ```
 
 [^2.5]: `del` est une instruction Python, pas une fonction, elle s'écrit donc sans parenthèse.
@@ -329,7 +335,7 @@ Pour trouver un élément dans un tableau :
     2
     ```
 
-Enfin, `dir(list)` et `help(list)` permet d'obtenir la liste des méthodes du type `list`.
+Enfin, `dir(list)` et `help(list)` permettent d'obtenir la liste des méthodes du type `list`.
 
 
 !!! note "" 
@@ -368,7 +374,7 @@ La méthode `.split()` permet de découper une chaîne en tableau avec un sépar
 ['Bonjour', 'tout', 'le', 'monde', '!']
 ```
 
-Réciproquement la méthode `.join()` permet de convertir un tableau en chaîne de caractères en insérant le paramètre entre les éléments du tableau: `separateur.join(t)```.
+Réciproquement la méthode `.join()` permet de convertir un tableau en chaîne de caractères en insérant le paramètre entre les éléments du tableau: `separateur.join(t)`.
 
 ``` py
 >>> t = ['Bonjour', 'tout', 'le', 'monde', '!']
@@ -397,7 +403,7 @@ Il existe une troisième approche, plus courte et plus lisible : la **compréhen
 ``` py
 t = [i ** 2 for i in range(5)]
 ```
-On peut lire ça comme « le tableau des i² pour i allant de 0 à 4 ». C’est très proche de la notation mathématique $\{i^2 \mid i \in [0, 4]\}$.
+On peut lire ça comme « le tableau des i² pour i allant de 0 à 4 ». C’est très proche de la notation mathématique $\{i^2 \mid i \in \{0, \dots, 4\}\}$.
 
 De façon générale, un tableau par compréhension s'écrit sous la forme : `[ expression  for x in  itérable ]`.
 
@@ -447,7 +453,7 @@ Enfin, on peut parcourir plusieurs itérables avec plusieurs variables :
 ``` py
 >>> [x + y for x in [1, 2, 3] for y in [10, 20, 30]] 
 [11, 21, 31, 12, 22, 32, 13, 23, 33]
- >>> [(x, y) for x in range(2) for y in 'ab']
+>>> [(x, y) for x in range(2) for y in 'ab']
  [(0, 'a'), (0, 'b'),  (1, 'a'), (1, 'b')]
 ```
 
@@ -518,7 +524,7 @@ Il est tout à fait possible de construire un tableau qui contient d'autres tabl
 
 Les sous-tableaux contenus dans le tableau de tableaux peuvent avoir des tailles différentes (par exemple, une première ligne de 2 éléments et une deuxième de 5). 
 
-Dans le cas où tous sous-tableaux ont exactement le même nombre d'éléments, on parle aussi 
+Dans le cas où tous les sous-tableaux ont exactement le même nombre d'éléments, on parle aussi 
 de **tableau à deux dimensions**, de **grille**, ou encore de **matrice** en mathématique. 
 
 
@@ -577,7 +583,7 @@ Par compréhension, les boucles `for j in ...` et `for i in ...` s'écrivent don
 
 
 !!! question "Exercice corrigé" 
-	Écrire une fonction `lucas(a, b, c)` prenant en paramètres 3 entiers relatifs `a`, `b` et `c` , vérifie par asserts que  `0 < a < b < c – a` et `b ≠ 2a` puis renvoie le carré magique 3x3 en utilisant les formules d’Édouard Lucas sous forme d'un tableau de tableaux :
+	Écrire une fonction `lucas(a, b, c)` qui prend en paramètres 3 entiers naturels non nuls`a`, `b` et `c` , vérifie par asserts que  `0 < a < b < c – a` et `b ≠ 2a` puis renvoie le carré magique 3x3 en utilisant les formules d’Édouard Lucas sous forme d'un tableau de tableaux :
 
 
     ||||
@@ -624,7 +630,7 @@ Par compréhension, les boucles `for j in ...` et `for i in ...` s'écrivent don
 
 
     ``` py 
-    t = [[j + 10*i for j in range (10)] for i in range(10)]
+    t = [[j + 10*i for j in range(10)] for i in range(10)]
     ```
 
 
@@ -651,8 +657,8 @@ On peut aussi afficher ce même tableau de tableaux sous forme de matrice :
 ``` py
 t = [[1, 2, 3],
      [4, 5, 6],
-	 [7, 8, 9],
-	 [10, 11, 12]]
+     [7, 8, 9],
+     [10, 11, 12]]
 ```
 Chaque élément peut alors être repéré par deux indices `t[ligne][colonne]` (souvent noté `t[i][j]` ou `t[l][c]`).
 
@@ -663,7 +669,7 @@ On peut simplement parcourir un tableau de tableaux avec deux boucles imbriquée
 ``` py
 for i in range(len(t)):   # Boucle sur les lignes : i = 0, 1... len(t)-1
     for j in range(len(t[i])):   # Boucle sur les colonnes : j = 0, 1,..., len(t[i]) - 1
-	    print(t[i][j])
+        print(t[i][j])
 ```
 
 
@@ -706,7 +712,6 @@ for ligne in t:   # Boucle sur les lignes (sous-tableaux) de t
         Renvoie True si m est un carré magique, False sinon
         '''
 
-		
         taille = len(m)
 
         # On calcule la somme sur la diagonale
@@ -744,16 +749,14 @@ for ligne in t:   # Boucle sur les lignes (sous-tableaux) de t
     assert not est_magique(c3)
 
     ```
-
-
  
 ##	Tableaux muables
 
-Les tableaux sont muables c'est-à-dire qu'on peut modifier chaque élément d'un tableau individuellement, supprimer ou ajouter des éléments. Mais on peut aussi modifier les variables de type `int`, `float`, `tuple`, `str` ou `bool` pourtant dit «  immuables », alors qu'elle est la différence ? 
+Les tableaux sont muables c'est-à-dire qu'on peut modifier chaque élément d'un tableau individuellement, supprimer ou ajouter des éléments. Mais on peut aussi modifier les variables de type `int`, `float`, `tuple`, `str` ou `bool` pourtant dit immuables, alors quelle est la différence ? 
 
 Observons la différence quand on modifie la valeur d'une variable en utilisant la fonction `id()` qui renvoie l'identifiant de la variable en mémoire.
 
-=== "avec une variable de type "immuable""
+=== "avec une variable de type immuable"
     ``` py
     >>> a = 1
     >>> id(a)
@@ -762,9 +765,11 @@ Observons la différence quand on modifie la valeur d'une variable en utilisant 
     >>> id(a)
     2366593132880
     ```
-    Une nouvelle variable `a` est créée en mémoire quand on change sa valeur.	
     
-=== "avec une variable de type "muable""
+    Le nom de variable `a` est réaffecté à la valeur 2.
+    
+    
+=== "avec une variable de type muable"
     ``` py
     >>> t = [1]
     >>> id(t)
@@ -781,14 +786,15 @@ Observons la différence quand on modifie la valeur d'une variable en utilisant 
 Comparons ce qu'il se passe quand on copie une variable immuable, par exemple de type `int`, et une variable de type `list` muable.
 
 
-=== "avec une variable de type "immuable""
+=== "avec une variable de type immuable"
        
     ``` py
     >>> a = 1
     >>> b = a
     ```
-    Modifions `b`.
-    ```
+
+    Modifions `b`:
+    ``` py
     >>> b = 2
     >>> b
     2
@@ -801,7 +807,7 @@ Comparons ce qu'il se passe quand on copie une variable immuable, par exemple de
     ```
     `a` n'a pas changé.
 
-=== "avec une variable de type "muable""
+=== "avec une variable de type muable"
     ``` py
     >>> t = [1, 2, 3]
     >>> u = t
@@ -826,7 +832,7 @@ Comparons ce qu'il se passe quand on copie une variable immuable, par exemple de
 
 Les deux variables `t` et `u` ne sont pas deux objets différents mais **deux noms qui font référence au même objet en mémoire**.  Pour s'en convaincre on peut vérifier les adresses des variables
 
-=== "avec une variable de type "immuable""
+=== "avec une variable de type immuable"
 
     ``` py
     >>> id(a)
@@ -837,7 +843,7 @@ Les deux variables `t` et `u` ne sont pas deux objets différents mais **deux no
 
     `a` et `b` sont bien deux variables différentes.	
     
-=== "avec une variable de type "muable""
+=== "avec une variable de type muable"
     ``` py
     >>> id(t)
     2366638078720
@@ -849,42 +855,43 @@ Les deux variables `t` et `u` ne sont pas deux objets différents mais **deux no
 
 Pour copier un tableau , il faut créer une **copie explicite** du tableau initial.  Cela peut se faire de plusieurs manières[^2.6] :
 
-[^2.6]: :warning:Aucune de ces approches ne fonctionne pour un tableau de tableaux, il faut par exemple utiliser la méthode `.deepcopy()` du module `copy`. 
+[^2.6]: :warning:Aucune de ces approches ne fonctionne vraiment pour un tableau de tableaux (copies superficielles valable au premier niveau, les sous-tableaux restent partagés), il faut par exemple utiliser la fonction `deepcopy()` du module `copy`. 
 
-- Avec `t[:]` qui créé une copie *des données* du tableau `t` (en opposition à une copie du tableau `t`) :
-``` py
->>> t = [1, 2, 3]
->>> u = t[:]
-```
+-   Avec `t[:]` qui crée un nouveau tableau avec les données du tableau `t` :
+    ``` py
+    >>> t = [1, 2, 3]
+    >>> u = t[:]
+    ```
 
-- Avec  la fonction `list(t)` qui renvoie un tableau formé des éléments de la variable `t`:
-``` pu
->>> u = list(t)
-```
+-   Avec  la fonction `list(t)` qui renvoie un tableau formé des éléments de la variable `t`:
+    ``` py
+    >>> u = list(t)
+    ```
 
-- Ou encore utiliser la méthode `.copy()` :
-```
->>> u = t.copy()
-```
+-   Ou encore utiliser la méthode `.copy()` :
+    ``` py
+    >>> u = t.copy()
+    ```
 
 
 ###	Tableau passé en paramètre de fonction
-Passer des arguments à une fonction d'un type muable comme `list`[^2.7] génère des effets de bord[^2.8] . 
+
+Passer des arguments à une fonction d'un type muable comme `list`[^2.7] peut créer des effets de bord[^2.8] . 
 
 [^2.7]: Ou de type `dict` ou `set` qui sont aussi des types muables.
 [^2.8]: Un effet de bord se produit quand une fonction modifie le contenu d'une variable qui appartient au contexte appelant.
 
-Nous avons vu précédemment qu'une fonction ne modifie pas la valeur d'une variable passée en paramètre en dehors de son exécution, les paramètres sont passés par valeur.  C'est en effet le cas avec des variables de type immuable mais ce n'est pas le cas pour les variables de type muable comme le type `lis`t. Dans ce cas, la fonction reçoit l'adresse en mémoire de la variable passée en argument et peut donc en modifier le contenu.
+Nous avons vu précédemment qu'une fonction ne modifie pas la valeur d'une variable passée en paramètre en dehors de son exécution, les paramètres sont passés par valeur.  C'est en effet le cas avec des variables de type immuable mais ce n'est pas le cas pour les variables de type muable comme le type `list`. Dans ce cas, la fonction reçoit une référence vers la variable passé en argument et peut donc en modifier le contenu.
 
 Illustrons cela des fonctions `f(x)` et `g(x)` qui modifient simplement la valeur d'un paramètre `x`. 
 
-=== "avec une variable de type "immuable""
+=== "avec une variable de type immuable"
     ``` py
     def f(x):
         x = 2	
     ```
 
-=== "avec une variable de type "muable""
+=== "avec une variable de type muable"
     ``` py
     def g(x):
         x.append(2)
@@ -893,7 +900,7 @@ Illustrons cela des fonctions `f(x)` et `g(x)` qui modifient simplement la valeu
 Appelons ces fonctions en passant des variables `a` et `t` en paramètre [^2.9]: 
 [^2.9]: Les variables `a` et `t` pourraient s'appeler aussi `x` ce qui donnerait le même résultat.
 
-=== "avec une variable de type "immuable""
+=== "avec une variable de type immuable"
     ``` py
     >>> a = 1
     >>> f(a)
@@ -902,12 +909,12 @@ Appelons ces fonctions en passant des variables `a` et `t` en paramètre [^2.9]:
     ```
     La valeur de `a` n'a pas été modifiée par la fonction `f`.
     
-=== "avec une variable de type "muable""
+=== "avec une variable de type muable"
     ``` py
     >>> t = [1]
     >>> g(t)
     >>> t
-    [1 ,2]
+    [1, 2]
     ```
 
     La valeur de `t` a été modifiée par la fonction `g` !
@@ -932,7 +939,7 @@ Mais attention à ne pas utiliser cette approche pour des tableaux de tableaux :
 [[1, 0, 0], [1, 0, 0], [1, 0, 0]]
 ```
 
-On préférera donc :  `t = [0 for i in range(3)]`  et    `t = [[0 for i in range(3)] for i in range(3)]`
+Si la forme `[0] * 3` au lieu de `t = [0 for i in range(3)]` est parfaitement correct pour des valeurs immuables, la formule est à éviter pour les tableaux de tableaux. On utilise donc :  `t = [[0 for j in range(3)] for i in range(3)]`
 
 De la même façon, on ne doit pas définir une valeur par défaut de paramètre de fonction avec un tableau de type `list`[^2.10], par exemple dans la fonction suivante :  
 
@@ -945,6 +952,7 @@ def ajouter(a, L=[]):
 ```
 
 La valeur par défaut n'est évaluée qu'une seule fois puis la fonction accumule les arguments au fil des appels :
+
 ``` py
 >>> M = ajouter(1)
 >>> M
@@ -954,13 +962,25 @@ La valeur par défaut n'est évaluée qu'une seule fois puis la fonction accumul
 [1, 2]
 ```
 
-Pour finir, il revient au même de faire par exemple `n += 1` et `n = n + 1` pour des entiers mais par pour des tableaux. Comparons : 
-``` py
-def f(L, n) :
-    for k in range(n) :
-        L += [k]  # equivalent à L.append(), modifie la valeur de l'argument L	
+La solution à ce problème est de donner la valeur `None` par défaut :
 
-def g(L, n) :
+``` py
+def ajouter(a, L=None):
+    if L is None: 
+        L = []
+    L.append(a)
+    return L
+```
+
+
+
+Pour finir, il revient au même de faire par exemple `n += 1` et `n = n + 1` pour des entiers mais pas pour des tableaux. Comparons : 
+``` py
+def f(L, n):
+    for k in range(n) :
+        L += [k]  # équivalent à L.extend([k]), modifie la valeur de l'argument L	
+
+def g(L, n):
     for k in range(n) :
         L = L + [k]   # crée une nouvelle variable 'locale' L et ne modifie par l'argument L
 ```
