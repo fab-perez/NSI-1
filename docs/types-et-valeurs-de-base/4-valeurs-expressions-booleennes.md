@@ -1,35 +1,39 @@
-# Valeurs, opérations et expressions booléennes
+# Valeurs, opérateurs et expressions booléennes
 
 ## Valeurs booléennes
 
+!!! abstract "Cours"
 
 !!! abstract "Cours" 
-    En informatique, une **valeur booléenne** ou **booléen**(du nom du mathématicien George Boole) ne peut prendre que deux états :
-	
-    - **Faux** (False) ou **0**
-    - **Vrai** (True) ou **1**
+    Un **booléen** (du nom du mathématicien britannique George Boole), est une donnée qui ne peut prendre que deux valeurs :
+
+    - **faux**, ou **`False`** en Python, noté aussi **0**
+    - **vrai**, ou **`True`** en Python, noté aussi **1**
+
 
 Ces valeurs sont à la base de toute la logique informatique et du fonctionnement des circuits électroniques. Un bit est la plus petite unité d'information et peut représenter une valeur booléenne.
 
-En Python, ces deux valeurs s'écrivent `False` et `True` (avec une majuscule et sans guillemets). Elle sont du type `bool` :
+En Python, ces deux valeurs s'écrivent `False` et `True` (avec une majuscule et sans guillemets). Elles sont du type `bool` :
 
 ```python
 >>> type(True)
 <class 'bool'>
 ```
 
----
+En logique, on notera les opérateurs en majuscules (AND, OR, etc.). En Python, ils s'écrivent obligatoirement en minuscules (`and`, `or`, etc.).
+
+
 
 ## Opérateurs booléens
 
 ### NOT
 
 !!! abstract "Cours" 
-    L'opérateur **NOT**, « non » en français, inverse la valeur booléenne. 
+    L'opérateur **NOT**, « non » en français, inverse une valeur booléenne. 
 
     Table de vérité :
 
-    | A | not A |
+    | A | NOT A |
     |---|-------|
     | 0 | 1     |
     | 1 | 0     |
@@ -47,7 +51,7 @@ True
 ### AND
 
 !!! abstract "Cours" 
-    L'opérateur **AND**, « et » en français,  est vrai (égal à 1) uniquement si **toutes** les valeurs sont à vraies (ou égales à 1).
+    L'opérateur **AND**, « et » en français,  est vrai (égal à 1) uniquement si **toutes** les valeurs sont vraies (ou égales à 1).
 
     Table de vérité :
 
@@ -76,7 +80,7 @@ False
 
 
 !!! abstract "Cours" 
-    L'opérateur **OR**, « OU » en français,  est vrai (égal à 1) si **au moins une** des valeurs est vraie (ou égales à 1).
+    L'opérateur **OR**, « ou » en français,  est vrai (égal à 1) si **au moins une** des valeurs est vraie (ou égales à 1).
 
     Table de vérité :
 
@@ -114,20 +118,17 @@ True
     | 1 | 1 | 0       |
 
 
-En Python, XOR n'existe pas avec les valeurs de type `bool`[^4.1] mais on peut l'obtenir avec `^`sur des entiers  :
+En Python, il n'existe pas de mot-clé xor (contrairement à and, or, not), mais on l'obtient avec l'opérateur `^` :
+
+
 
 ```python
->>> 1 ^ 0
-1
->>> 1 ^ 1
-0
->>> 0 ^ 0
-0
+>>> True ^ False
+True
+>>> True ^ True
+False
 ```
 
-[^4.1]: On peut réaliser A XOR B en Python avec l'expression équivalente : (A OR B) AND NOT(A AND B).
-
----
 
 ## Expressions booléennes
 
@@ -144,20 +145,20 @@ Si A = 1, B = 0 et C = 1, alors :
 
 !!! question "Exercice corrigé" 
 
-    Que vaut l'expression NOT(A OR B) AND C si A = 0, B = 1, C = 1 ?
+    Que vaut l'expression NOT (A OR B) AND C si A = 0, B = 1, C = 1 ?
 
 ??? Success "Réponse"
 
-- A OR B = 0 OR 1 = 1
-- NOT(A OR B) = NOT 1 = 0
-- NOT(A OR B) AND C = 0 AND 1 = 0
+    - A OR B = 0 OR 1 = 1
+    - NOT (A OR B) = NOT 1 = 0
+    - NOT (A OR B) AND C = 0 AND 1 = 0
 
 
 ### Table de vérité d'une expression
 
 Pour dresser la table de vérité d'une expression, on liste toutes les combinaisons possibles des variables d'entrée et on calcule le résultat.
 
-Prenons l'exemple de l'expression booléenne A AND (B OR C). On commence par lister toutes les combinaisons possibles de A,B et C (2³ = 8 lignes), on calcule les expressions intermédiaires (B OR C), puis le résultat final :
+Prenons l'exemple de l'expression booléenne A AND (B OR C). On commence par lister toutes les combinaisons possibles de A, B et C (2³ = 8 lignes), on calcule les expressions intermédiaires (B OR C), puis le résultat final :
 
 | A | B | C | B OR C | A AND (B OR C) |
 |---|---|---|--------|----------------|
@@ -176,7 +177,7 @@ Prenons l'exemple de l'expression booléenne A AND (B OR C). On commence par lis
 
 L'addition binaire utilise directement les opérateurs booléens XOR et AND. 
 
-En effet pour additionner deux bits A et B :
+En effet, pour additionner deux bits A et B :
 
 - **Somme (S)** = A XOR B
 - **Retenue (C<sub>out</sub>)** = A AND B
@@ -195,7 +196,7 @@ On peut obtenir un additionneur complet, avec une retenue entrante (C<sub>in</su
 - **Somme (S)** = A XOR B XOR C<sub>in</sub>
 - **Retenue (C<sub>out</sub>)** = (A AND B) OR (C<sub>in</sub> AND (A XOR B))
 
-Par exemple calculons, avec la retenue, l'addition: 1 + 1 + 1 (A = B = C<sub>in</sub> = 1) :
+Par exemple, calculons avec la retenue l'addition: 1 + 1 + 1 (A = B = C<sub>in</sub> = 1) :
 
 - S = 1 XOR 1 XOR 1 = 0 XOR 1 = 1
 - C<sub>out</sub> = (1 AND 1) OR (1 AND 0) = 1 OR 0 = 1
@@ -207,17 +208,25 @@ Par exemple calculons, avec la retenue, l'addition: 1 + 1 + 1 (A = B = C<sub>in<
 Augustus De Morgan (1806-1871) est un mathématicien britannique, contemporain de George Boole. Ses deux lois relient les opérateurs et, ou et non. Elles permettent de transformer ou de simplifier une expression booléenne.
 
 !!! abstract "Cours" 
-	Loi 1 : la négation d'un ET est le OU des négations : 	`not (a and b)` est équivalent à  `(not a) or (not b)`
+    Loi 1 : la négation d'un ET est le OU des négations : 	NOT (A AND B) est équivalent à (NOT A) OR (NOT B)
 
-	Loi 2 : la négation d'un OU est le ET des négations : 	`not (a or b)` est équivalent à  `(not a) and (not b)`
+    Loi 2 : la négation d'un OU est le ET des négations : 	NOT (A OR B) est équivalent à  (NOT A) AND (NOT B)
 
 Autrement dit, quand on « fait entrer » le `not` dans la parenthèse, on inverse chaque terme et on change l'opérateur.
+
+Exemples : 
+
+- Loi 1 : Il fallait apprendre la leçon (A) ET faire les exercices (B) pour aujourd'hui, mais Bob ne l'a pas fait (NOT (A AND B)) <-> Bob n'a pas appris la leçon (NOT A) OU Bob n'a pas fait ses exercices (NOT B). 
+
+Il faut avoir un billet (A) ET un passeport (B) pour prendre l'avion (A AND B) ->  si on n'a pas de billet (NOT A) OU pas de passeport (NOT B), alors on ne peut pas prendre l'avion (NOT (A AND B)).
+
+- Loi 2 : Il fallait faire l'exercice 1 (A) OU faire l'exercice 2 (B) pour aujourd'hui, mais Bob ne l'a pas fait (NOT (A OR B))  <-> Bob n'a pas fait l'exercice 1  (NOT A) ET Bob n'a pas fait l'exercice 2 (NOT B). 
 
 On peut facilement démontrer ces deux lois par les tables de vérité :
 
 Loi 1 :
 
-|a	|b	|a and b	|not (a and b)	|not a	|not b	|(not a) or (not b)|
+| A	| B	| A AND B	| NOT (A AND B)	| NOT A	| NOT B	|(NOT A) OR (NOT B)|
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |0 |0  |0  |1  |1  |1  |1  |
 |0 |1  |0  |1  |1  |0  |1  |
@@ -227,7 +236,7 @@ Loi 1 :
 
 Loi 2 :
 
-|a	|b	|a or b	|not (a or b)	|not a	|not b	|(not a) and (not b)|
+| A	| B	| A OR B	| NOT (A OR B)	| NOT A	| NOT B	| (NOT A) AND (NOT B)|
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |0 |0  |0  |1  |1  |1  |1  |
 |0 |1  |1  |0  |1  |0  |0  |
@@ -297,7 +306,7 @@ De la même façon, voyons le programme suivant :
 
 ```python
 age = 25
-if age > 18 or verifier_base_donnees():  
+if age > 18 or verifier_base_donnees():   # fonction fictive verifier_base_donnees
     print("Accès autorisé")
 ```
 
@@ -323,7 +332,7 @@ resultat = True and fonction_lente()
 resultat = False and fonction_lente()
 ```
 
-À noter : L'évaluation séquentielle des opérations booléennes en programmation est une différence importante avec les circuits électroniques étudiés dans le chapitre « Transistors et circuits logiques » dans lesquels toutes les entrées sont évaluées simultanément.
+À noter : l'évaluation séquentielle des opérations booléennes en programmation est une différence importante avec les circuits électroniques étudiés dans le chapitre « Transistors et circuits logiques » dans lesquels toutes les entrées sont évaluées simultanément.
 
 
 
