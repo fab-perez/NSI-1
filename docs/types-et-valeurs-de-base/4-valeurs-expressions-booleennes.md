@@ -118,7 +118,7 @@ True
     | 1 | 1 | 0       |
 
 
-En Python, il n'existe pas de mot-clé xor (contrairement à and, or, not), mais on l'obtient avec l'opérateur `^` :
+En Python, il n'existe pas de mot-clé `xor` mais on l'obtient avec l'opérateur `^` :
 
 
 

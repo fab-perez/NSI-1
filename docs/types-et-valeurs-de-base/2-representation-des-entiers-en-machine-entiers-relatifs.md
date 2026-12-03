@@ -34,9 +34,9 @@ On peut écrire les 2 nombres 0 et 1 avec 1 seul bit, 4 nombres allant de 0 à 3
 
 !!! abstract "Cours" 
 
-	Avec $n$ bits, on peut écrire $2^n$ nombres entiers naturels (**positifs**), allant de $0$ à $2^n-1$.
+    Avec $n$ bits, on peut écrire $2^n$ nombres entiers naturels (**positifs**), allant de $0$ à $2^n-1$.
 
-    PAr exemple, sur 1 octet (8 bits), on peut donc écrire 256 ($=2^8$) nombres positifs, allant de 0 à 255 ($=2^8-1$).
+    Par exemple, sur 1 octet (8 bits), on peut donc écrire 256 ($=2^8$) nombres positifs, allant de 0 à 255 ($=2^8-1$).
 
 !!! question "Exercice corrigé" 
 
@@ -95,14 +95,14 @@ Reprenons notre exemple $a = 13$ (4 bits) et $b = 7$ (3 bits). D'après cette fo
 
 ??? Success "Réponse"
 
-    a s'écrit avec 8 bits car $200 < 2^8$ ($2^8 = 256$), b s'écrit avec 6 bits car $58 < 2^6$ ($2^6 = 64$),  donc   $a + b$ s'écrit avec au maximum 9 bits et $a \times b$ avec 14 bits.
+    a s'écrit avec 8 bits car 2^7$ < $200 < 2^8$ ($2^7 = 128$ et $2^8 = 256$), b s'écrit avec 6 bits car $58 < 2^6$ ($2^6 = 64$),  donc  $a + b$ s'écrit avec au maximum 9 bits et $a \times b$ avec 14 bits.
     
 
 
 
 ## Représentation binaire des entiers relatifs
 
-On a vu comment les ordinateurs encodent naturellement les entiers positifs en binaire. Mais comment faire pour les entiers relatifs qui peuvent être positifs ou négatifs ? En informatique, on dit que ces entiers sont **signés**, car ils ont un signe  « + » ou  « - ». Dans ce cas, l'encodage le plus souvent utilisé est le **complément à 2** qui offre l'avantage de simplifier les calculs en ne distinguant pas le signe et de la valeur. 
+On a vu comment les ordinateurs encodent naturellement les entiers positifs en binaire. Mais comment faire pour les entiers relatifs qui peuvent être positifs ou négatifs ? En informatique, on dit que ces entiers sont **signés**, car ils ont un signe  « + » ou  « - ». Dans ce cas, l'encodage le plus souvent utilisé est le **complément à 2** qui offre l'avantage de simplifier les calculs en ne distinguant pas le signe de la valeur. 
 
 ### Principe du complément à 2
 
@@ -113,7 +113,7 @@ Avec $n$ bits on peut représenter les $2^n$ entiers positifs entre $0$ et $2^n 
 |0   |1   |2   |3   |4   |5   |6   |7   |8   |9   |10  |11  |12  |13  |14  |15  |
 
 
-L'idée du complément à 2 et de partager la plage de nombres binaires disponibles sur n bits en deux parties égales : 
+L'idée du complément à 2 est de partager la plage de nombres binaires disponibles sur n bits en deux parties égales : 
 
 -   La première moitié, contenant les $2^{n-1}$ premiers nombres binaires, permet de représenter les entiers positifs entre 0 et $2^{n-1} - 1$. Par exemple sur 4 bits :
 
@@ -151,7 +151,7 @@ Voici les plages d'entiers que l'on peut représenter avec les nombres de bits l
 |32 bits|$[0, \approx 4,29 \times 10^9]$|$[\approx -2,14 \times 10^9, \approx 2,14 \times 10^9]$|
 |64 bits|$[0, \approx 1,84 \times 10^{19}]$|$[\approx -9,22 \times 10^{18}, \approx 9,22 \times 10^{18}]$|
 
-Noter qu'il y a toujours un nombre négatif de plus que les positifs car $0$ est représenté avec les positifs.
+Noter qu'il y a toujours un nombre négatif de plus que les strictement positifs car $0$ est représenté avec les positifs.
 
 
 !!! abstract "Cours" 
@@ -164,7 +164,7 @@ Noter qu'il y a toujours un nombre négatif de plus que les positifs car $0$ est
 
     - Les entiers **négatifs** sont représentés par **leur valeur à laquelle on ajoute $2^n$**. 
     
-    - Le premier bit, dit « **bit de signe** », indique le signe du nombre : **0 s'il est positif, 1 s'il est négatif**. Les $n-1$ bits suivants indiquent la valeur du nombre (:warning: attention au risque de dépassement). 
+    - Le premier bit, dit « **bit de signe** », indique le signe du nombre : **0 s'il est positif, 1 s'il est négatif**. Les $n-1$ bits suivants donnent la valeur augmentée de $2^{n-1}$ (:warning: attention au risque de dépassement). 
     
     - Cette méthode permet de représenter les $2^n$ nombres entiers de $−2^{n-1}$ à $2^{n-1}-1$.
 
@@ -175,7 +175,7 @@ Noter qu'il y a toujours un nombre négatif de plus que les positifs car $0$ est
 
 L'avantage du complément à 2 est d'encoder les entiers relatifs de telle façon que la somme bit à bit d'un nombre et de son opposé, en ignorant le dépassement éventuel, est égale à 0.
 
-Par exemple 5 et encodé en 0101 sur 4 bits et −5 en 1011. Quand on ajoute 5 et -5 en binaire, on obtient bien 1011 + 0101 = 0000 car la dernière retenue disparaît sur 4 bits. Cela permet d'effectuer toutes les opérations d’addition et de soustraction sur des entiers relatifs de la même façon que pour les entiers positifs, sans distinction du signe des nombres (tant qu’on reste dans la plage $[−2^{n-1}, 2^{n-1}-1]$).
+Par exemple 5 est encodé en 0101 sur 4 bits et −5 en 1011. Quand on ajoute 5 et -5 en binaire, on obtient bien 1011 + 0101 = 0000 car la dernière retenue disparaît sur 4 bits. Cela permet d'effectuer toutes les opérations d’addition et de soustraction sur des entiers relatifs de la même façon que pour les entiers positifs, sans distinction du signe des nombres (tant qu’on reste dans la plage $[−2^{n-1}, 2^{n-1}-1]$).
 
 Par exemple, calculons −5 + 2 comme le ferait un ordinateur sur 4 bits :
 
@@ -188,7 +188,7 @@ Par exemple, calculons −5 + 2 comme le ferait un ordinateur sur 4 bits :
 
 ### Encoder un entier négatif sur n bits
 
-Pour encoder un nombre négatif sur n bits, la machine effectue un calcul directement au niveau des bits pour lui ajouter $2^n$ en complément à 2.
+Pour encoder un nombre négatif sur n bits, la machine obtient $x + 2^n$ par une opération sur les bits.
 
 
 Observons d'abord ce qu'il se passe quand on inverse les bits d'un nombre binaire. C'est le « **complément à 1** » :
@@ -198,10 +198,10 @@ Observons d'abord ce qu'il se passe quand on inverse les bits d'un nombre binair
 
 On constate facilement qu'en ajoutant un nombre binaire à son complément à 1, le résultat est toujours un nombre binaire composé uniquement de 1 : $111...111_2$, autrement dit à $-1_{10}$.
 
-On en déduit, qu'en ajoutant 1 au complément à 1 d'un nombre binaire $n$ on obtient son opposé, c'est-à-dire $-n$. C'est le « **complément à 2** »[^2.2] !
+On en déduit, qu'en ajoutant 1 au complément à 1 d'un nombre binaire $x$ on obtient son opposé, c'est-à-dire $-x$. C'est le « **complément à 2** » !
 
-- $5_{10}$  s'écrit 0101 en binaire sur 4 bits. Son complément à 1 est 1010,  son complément à 2 est 1011. On peut vérifier que 0101 + 1011 = 0000 sur 4 bits (le 1 au début disparait), 1011 est bien l'opposé de 5, c'est-àdire $-5_{10}$
-- $42_{10}$ s'écrit 0010 1010 en binaire  sur 8 bits. Son complément à 1 est 1101 0101, son complément à 2 est 1101 0110. On peut vérifier que 0010 1010 + 1101 0110 = 0000 0000 sur 8 bits (le 1 au début disparait), 1101 0110 est bien l'opposé de 42, c'est-à-dire $-42_{10}$.
+- $5_{10}$  s'écrit 0101 en binaire sur 4 bits. Son complément à 1 est 1010,  son complément à 2 est 1011. On peut vérifier que 0101 + 1011 = 0000 sur 4 bits (le 1 au début disparaît), 1011 est bien l'opposé de 5, c'est-à-dire $-5_{10}$
+- $42_{10}$ s'écrit 0010 1010 en binaire  sur 8 bits. Son complément à 1 est 1101 0101, son complément à 2 est 1101 0110. On peut vérifier que 0010 1010 + 1101 0110 = 0000 0000 sur 8 bits (le 1 au début disparaît), 1101 0110 est bien l'opposé de 42, c'est-à-dire $-42_{10}$.
 
 [^2.2]: Il y a une exception avec le nombre le plus négatif représentable (par exemple -8 sur 4 bits : 1000). Si on fait son complément à 2, on obtient... 1000 à nouveau, car il n'y a pas de +8 représentable en complément à 2 sur 4 bits (le maximum est +7).
 
@@ -269,7 +269,8 @@ On constate que quand on calcule deux fois le complément à 2 d'un nombre, on r
 
 Prenons par exemple le nombre 5 sur 4 bits, il s'écrit 0101. Si on calcule son premier complément à 2, on obtient 1011, c'est-à-dire -5. Calculons à nouveau son complément à 2, on obtient à nouveau 0101, c'est-à-dire le nombre de départ : 5.
 
-Mathématiquement, c'est logique puisque le complément à 2 est une opération qui calcule l'opposé d'un nombre : le complément à 2 d'un nombre x est -x, le complément à 2 de -x est -(-x), c'est le nombre x de départ. 
+Mathématiquement, c'est logique puisque le complément à 2 est une opération qui calcule l'opposé d'un nombre : le complément à 2 d'un nombre x est -x (à l'exception de $-2^{n-1}$), le complément à 2 de -x est -(-x), c'est le nombre x de départ. 
+
 
 
 Pour décoder un nombre négatif binaire, il suffit donc d'appliquer une nouvelle fois le complément à 2.
@@ -285,7 +286,7 @@ Pour décoder un nombre négatif binaire, il suffit donc d'appliquer une nouvell
 
     2.  Ajouter 1, en ignorant le dépassement éventuel (« **complément à 2** »)
 
-    3.  Décoder le nombre binaire et prendre son opposé.
+    3.  Calculer la valeur du binaire obtenu et prendre son opposé.
 
     
 !!! question "Exercice corrigé" 

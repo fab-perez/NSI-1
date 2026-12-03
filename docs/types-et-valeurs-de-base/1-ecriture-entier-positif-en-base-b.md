@@ -18,7 +18,7 @@ $2083 = 2 \times 10^3 + 0 \times 10^2 + 8 \times 10^1 + 3 \times 10^0$
 
 De manière générale, un nombre $n$ qui s'écrit dans le système décimal avec $p$ chiffres $d_{p−1}d_{p−2}...d_2d_1d_0$  (chaque $d_i$ est un chiffre valant entre 0 et 9)[^1.1] est égal à : 
 
-[^1.1]: Dans l'écriture $d_{p−1}d_{p−2}...d_2d_1d_0$, le chiffre $d_{p−1}$ est dit de « poids fort » et $d_0$ de « poids faible ». On a l'habitude d'écrire les nombres en partant du poids le plus fort à gauche jusqu'au poids le plus faible à droite, cette représentation est appelée « gros boutisme », ou « *big endian* », mais certains systèmes d'exploitation utilisent la convention inverse, appelée « petit boutisme », ou « *little endian* ».
+[^1.1]: Dans l'écriture $d_{p−1}d_{p−2}...d_2d_1d_0$, le chiffre $d_{p−1}$ est dit de « poids fort » et $d_0$ de « poids faible ». On a l'habitude d'écrire les nombres en partant du poids le plus fort à gauche jusqu'au poids le plus faible à droite, cette représentation est appelée « gros boutisme », ou « *big endian* », mais certaine architectures de processeurs utilisent la convention inverse, appelée « petit boutisme », ou « *little endian* ».
 
 $n = d_{p−1} \times 10^{p−1}  + d_{p−2} \times 10^{p−2} + ... +  d_2 \times 10^2 + d_1 \times 10^1 + d_0 \times 10^0$
 
@@ -40,7 +40,7 @@ Réciproquement, on peut écrire chacun des chiffres d'un nombre décimal $n$ qu
 
 - Le reste de la division entière de $n$ par $10$, `n % 10` en Python, renvoie $d_0$. Cela permet d'obtenir le dernier chiffre de l'écriture décimale de $n$.
 
-- Le quotient de la division entière de $n$ par $10$, `n // 10` en Python, renvoie $d_{p−1}d_{p−2}...d_2b_1$. On remplace $n$ par ce nombre pour trouver les autres chiffres.
+- Le quotient de la division entière de $n$ par $10$, `n // 10` en Python, renvoie $d_{p−1}d_{p−2}...d_2d_1$. On remplace $n$ par ce nombre pour trouver les autres chiffres.
 
 
 Il suffit alors de répéter l'opération jusqu'à ce que $n$ soit égal à 0, on aura bien obtenu tous les chiffres de l'écriture décimale de $n$. 
@@ -135,7 +135,7 @@ def etoile(n):
     Source : [https://fr.wikipedia.org/wiki/Nombre_harshad](https://fr.wikipedia.org/wiki/Nombre_harshad).
 	
 	
-	Écrire un programme demande un nombre entier et affiche s'il est un nombre harshad ou pas.
+	Écrire un programme qui demande un nombre entier et affiche s'il est un nombre harshad ou pas.
 
 	
 
@@ -144,6 +144,7 @@ def etoile(n):
 
     ``` py
 	n = int(input())
+	assert n > 0
 	n_initial = n
 	somme = 0
 	while n > 0:
@@ -223,7 +224,7 @@ La formule précédente permet d'écrire facilement un nombre binaire en décima
 |$10 \space 0000$|$1 \times 2^5$|32|
 |$100 \space 0000$|$1 \times 2^6$|64|
 |$1000 \space 0000$|$1 \times 2^7$|128|
-|$1111 \space 1111$|$1 \times 2^8 + 1 \times 2^7 + 1 \times 2^6 +...1 \times 2^0$|255|
+|$1111 \space 1111$|$1 \times 2^7 + 1 \times 2^6 + 1 \times 2^5 +...1 \times 2^0$|255|
 
 
 !!! question "Exercice corrigé" 
@@ -337,7 +338,7 @@ Et encore :  $2^0 + 2^1 + 2^2  = 1+2+4=7$
 |$2^i$|$2^4=16$|$2^3=8$|$2^2=4$|$2^1=2$|$2^0=1$|
 |binaire|?|?|1|1|1|
 
-Mais quand on arrive là, on est coincé ! La puissance suivante est $2^3 = 8$, c'est trop grand pour obtenir $13$ et toutes les autres puissances seront encore plus grande. 
+Mais quand on arrive là, on est coincé ! La puissance suivante est $2^3 = 8$, et $7 + 8 =15 >13$,  c'est trop grand pour obtenir $13$ et toutes les autres puissances seront encore plus grande. 
 
 Il faut donc procéder dans l'autre sens, en partant de la gauche, du côté des grandes puissances[^1.2].
 
@@ -424,7 +425,7 @@ De la même manière qu'on a utilisée précédemment pour trouver les chiffres 
 
 Il suffit alors de répéter l'opération jusqu'à ce que $n$ soit égal à 0, on aura bien obtenu tous les bits de l'écriture binaire de $n$. 
 
-:warning: Attention, on obtient les bits de la gauche vers la droite.
+:warning: Attention, on obtient les bits de la droite vers la gauche.
 
 Prenons l'exemple de $n_{10} = 13$,  le reste de la division entière par 2 est 1 et le quotient 6.
 
@@ -509,37 +510,36 @@ On peut traduire cet algorithme en Python, par exemple pour écrire une fonction
 ``` py
 def dec_to_bin(n):
     """ int -> str
-	Renvoie l'écriture binaire de l'entier n 
-	"""
+    Renvoie l'écriture binaire de l'entier n 
+    """
     b = ''
     while n > 0:
-		b =  str(n % 2) + b     
-		n = n // 2
-	return b
+        b =  str(n % 2) + b     
+        n = n // 2 
+    return b
    
 
->>> bin_to_dec(13)
+>>> dec_to_bin(13)
 '1101'
 ```
 
 :warning: Il faut écrire `b =  str(n % 2) + b` et non pas `b =  b + str(n % 2)`, c'est un bug classique, car le premier bit trouvé est $b_0$ et le dernier est $b_{p−1}$.
 
-On note que le cas ou `n` est égal à `0`, la fonction n'entre pas dans la boucle `while` et renvoie une chaîne vide. On peut traiter le cas séparément au début de la fonction :
+On note que le cas où `n` est égal à `0`, la fonction n'entre pas dans la boucle `while` et renvoie une chaîne vide. On peut traiter le cas séparément au début de la fonction :
 
 
 ``` py
 def dec_to_bin(n):
     """ int -> str
-	Renvoie l'écriture binaire de l'entier n 
-	"""
-	if n == 0:
-		return '0'
+    Renvoie l'écriture binaire de l'entier n 
+    """
+    if n == 0:
+        return '0'
     b = ''
     while n > 0:
-		b =  str(n % 2) + b
-		n = n // 2
-	return b
-   
+        b =  str(n % 2) + b
+        n = n // 2
+    return b
 ```
 
 #### Fonction Python `bin`
@@ -564,7 +564,7 @@ Les quatre opérations de base (addition, soustraction, multiplication et divisi
 	- 0 + 0 = 0    
 	- 0 + 1 = 1
 	- 1 + 0 = 1
-	- 1 + 1 = 10 :warning: passer la retenue de 1 à droite
+	- 1 + 1 = 10 :warning: passer la retenue de 1 à gauche
 
 	Exemple : Calculer  $101101 + 1100$
 	
@@ -573,7 +573,7 @@ Les quatre opérations de base (addition, soustraction, multiplication et divisi
 	![Exemple d'addition posée en binaire : 101101+1100](assets/1-addition-binaire-light-mode.png#only-light){width=15% align=right}
 	![Exemple d'addition posée en binaire : 101101+1100](assets/1-addition-binaire-dark-mode.png#only-dark){width=15% align=right}
 
-	On aligne d'abord à gauche les bits des deux nombres l'un au dessus de l'autre. Puis on commence par ajouter les deux bits les plus à droite, $1 + 0 = 1$, puis on continue vers la gauche, $0 + 0 = 0$. On arrive à $1 + 1$, ce qui fait $10$, on garde le $0$ et on ajoute une retenue de $1$ à gauche. On ajoute les bits suivants, avec cette retenue on a $1 + 1 + 1$, ce qui fait $11$, on garde le $1$ et on ajoute une nouvelle retenue de $1$ encore à gauche. Les deux derniers bits ne sont que sur le premier nombre, on fait comme si c'était des $0$ sur le second pour terminer l'addition. On trouve le résultat final, $101101 + 1100 = 111011$, c'est l'équivalent binaire de $45+12=57$ en décimal.
+	On aligne d'abord à droite les bits des deux nombres l'un au dessus de l'autre. Puis on commence par ajouter les deux bits les plus à droite, $1 + 0 = 1$, puis on continue vers la gauche, $0 + 0 = 0$. On arrive à $1 + 1$, ce qui fait $10$, on garde le $0$ et on ajoute une retenue de $1$ à gauche. On ajoute les bits suivants, avec cette retenue on a $1 + 1 + 1$, ce qui fait $11$, on garde le $1$ et on ajoute une nouvelle retenue de $1$ encore à gauche. Les deux derniers bits ne sont que sur le premier nombre, on fait comme si c'était des $0$ sur le second pour terminer l'addition. On trouve le résultat final, $101101 + 1100 = 11101$, c'est l'équivalent binaire de $45+12=57$ en décimal.
 	
 
 
@@ -591,7 +591,7 @@ Les quatre opérations de base (addition, soustraction, multiplication et divisi
 
 	??? Success "Réponse"
 
-		$10101 + 1011 = 11110$
+		$10101 + 1011 = 100000$$
 		
 		$11101 + 11011 = 111000$
 
@@ -617,13 +617,13 @@ Les quatre opérations de base (addition, soustraction, multiplication et divisi
 	![Exemple de soustraction posée en binaire : 110001-11100](assets/1-soustraction-binaire-light-mode.png#only-light){width=15% align=right}
 	![Exemple de soustraction posée en binaire : 110001-11100](assets/1-soustraction-binaire-dark-mode.png#only-dark){width=15% align=right}
 
-	On aligne d'abord à gauche les bits des deux nombres le plus grand au dessus de l'autre. Puis on commence par soustraire les deux bits les plus à droite, $1 - 0 = 1$, et on remonte vers la gauche, $0 - 0 = 0$. On arrive à $0 - 1$, on garde le $0$ et on ajoute la retenue de $1$ au chiffre du bas à droite. Ici on applique la méthode française (ou méthode « par compensation »)[^1.3] qui consiste à ajouter la retenue à la gauche du nombre en bas : $11 + 1 = 100$. On continue la soustraction en remplaçant ces deux bits $11$ par $100$. On obtient $0 - 0 = 0$, puis $1-0=1$, et enfin $1-1=0$. On trouve le résultat final, $110001 - 11100 = 010101$, ou $10101$ en omettant le $0$ inutile à gauche, c'est l'équivalent binaire de $49-28=21$ en décimal.
+	On aligne d'abord à droite les bits des deux nombres le plus grand au dessus de l'autre. Puis on commence par soustraire les deux bits les plus à droite, $1 - 0 = 1$, et on remonte vers la gauche, $0 - 0 = 0$. On arrive à $0 - 1$, on garde le $0$ et on ajoute la retenue de $1$ au chiffre du bas à gauche. Ici on applique la méthode française (ou méthode « par compensation »)[^1.3] qui consiste à ajouter la retenue à la gauche du nombre en bas : $11 + 1 = 100$. On continue la soustraction en remplaçant ces deux bits $11$ par $100$. On obtient $0 - 0 = 0$, puis $1-0=1$, et enfin $1-1=0$. On trouve le résultat final, $110001 - 11100 = 010101$, ou $10101$ en omettant le $0$ inutile à gauche, c'est l'équivalent binaire de $49-28=21$ en décimal.
 
 	[^1.3]: Il existe une autre méthode, appelée méthode anglo-saxonne « par emprunt » ou « par cassage », qui consiste à soustraire la retenue du nombre du haut.
 
 
 	!!! question "Exercice corrigé" 
-		Calculer les additions suivantes en binaire :
+		Calculer les soustractions suivantes en binaire :
 
 		- $10101 - 1001$
 		
@@ -638,7 +638,7 @@ Les quatre opérations de base (addition, soustraction, multiplication et divisi
 
 		$10101 - 1001 = 1100$
 		
-		$10000 - 1 = 111000$
+		$10000 - 1 = 1111$
 
 		$1101001 - 1011011 = 1110$
 
@@ -647,7 +647,7 @@ Les quatre opérations de base (addition, soustraction, multiplication et divisi
 
 - Multiplication
 
-	On a fait dans un exercice précédant la multiplication d'un nombre binaire par 2 en l'ajoutant à lui-même :	$11010 + 11010 = 110100$
+	On a fait dans un exercice précédent la multiplication d'un nombre binaire par 2 en l'ajoutant à lui-même :	$11010 + 11010 = 110100$
 
 	On aurait pu aussi poser cette multiplication bit à bit comme pour une multiplication dans le système décimal, en notant que 2 s'écrit 10 en binaire :
 
@@ -670,12 +670,12 @@ Les quatre opérations de base (addition, soustraction, multiplication et divisi
 	qui s'écrit $52_{10}$ en décimal.
 
 	!!! abstract "Cours" 
-		Quand on ajoute un bit 0 à droite d'un nombre, tous les bits sont décalés vers la droite, les puissances de 2 correspondantes sont augmentées d'une unité, donc le nombre est multiplié par 2.
+		Quand on ajoute un bit 0 à droite d'un nombre, tous les bits sont décalés vers la gauche, les puissances de 2 correspondantes sont augmentées d'une unité, donc le nombre est multiplié par 2.
 
 	De la même façon, on peut multiplier deux nombres binaires ensembles.
 
 	!!! question "Exercice corrigé" 
-		Calculer les additions suivantes en binaire :
+		Calculer les multiplications suivantes en binaire :
 
 		- $1101 \times 11$
 		
@@ -729,8 +729,8 @@ Comme dans les systèmes décimal et binaire, c'est la position qui indique le p
 |hexadec.|B|0|D|5|
 |:-:|:-:|:-:|:-:|:-:|
 |i|3|2|1|0|
-|$16^i$|$16^3=4096$|$16^2=256$|$16^1=16$|$16^0=16$|
-|combinaison|$11 \times 16^3=450564$|$0 \times 16^2=0$|$13 \times 16^1=208$|$5 \times 16^0=5$|
+|$16^i$|$16^3=4096$|$16^2=256$|$16^1=16$|$16^0=1$|
+|combinaison|$11 \times 16^3=45056$|$0 \times 16^2=0$|$13 \times 16^1=208$|$5 \times 16^0=5$|
 
 $B0D5_{16} = 11 × 16^3 + 0 × 16^2 + 13 × 16^1 + 5 × 16^0 = 45269_{10}$
 
@@ -757,7 +757,7 @@ La formule précédente permet d'écrire facilement un nombre hexadécimal en d�
 
 	- A4C
 	- 59
-	- 2BF0E
+	- 2BF0E1
 		
 
 ??? Success "Réponse"
@@ -780,16 +780,16 @@ La traduction en Python est la même que pour le binaire, seulement il faut util
 ``` py
 def hex_to_dec(n):
     """ str -> int
-	Renvoie l'écriture décimale de la chaine de caractères n représentant un nombre hexadécimal
-	"""
-	dec = 0
+    Renvoie l'écriture décimale de la chaine de caractères n représentant un nombre hexadécimal
+    """
+    dec = 0
     for chiffre in n:
-	    dec = 16 * dec + int(chiffre, base=16)
-	return dec
+        dec = 16 * dec + int(chiffre, base=16)
+    return dec
 ```
 
 
-En Python, les nombres hexadécimaux s'écrivent avec le préfixe ```0x``` (les lettres en minuscules ou majuscules) et l'équivalent en décimal est automatique affiché dans la console :
+En Python, les nombres hexadécimaux s'écrivent avec le préfixe ```0x``` (les lettres en minuscules ou majuscules) et l'équivalent en décimal est automatiquement affiché dans la console :
 
 ``` py
 >>> 0xb0d5
@@ -809,7 +809,7 @@ Comme pour le binaire, on peut écrire un nombre décimal $n$ sous sa forme hexa
 
 Il suffit alors de répéter l'opération jusqu'à ce que $n$ soit égal à 0, on aura bien obtenu tous les chiffres de l'écriture hexadécimale de $n$. 
 
-:warning: Attention, on obtient les bits de la gauche vers la droite.
+:warning: Attention, on obtient les chiffres de la droite vers la gauche.
 
 Prenons l'exemple de $n_{10} = 45269$,  le reste de la division entière par 16 est 5 et le quotient 2829.
 
@@ -823,7 +823,7 @@ Prenons l'exemple de $n_{10} = 45269$,  le reste de la division entière par 16 
 2829
 ```
 
-On a déjà trouvé le dernier chiffre hexadécimal : 5. Continuons avec 2829. Le reste de la division entière de 2829 par 16 est 13 et le quotient 1763. 
+On a déjà trouvé le dernier chiffre hexadécimal : 5. Continuons avec 2829. Le reste de la division entière de 2829 par 16 est 13 et le quotient 176. 
 ![Divisions euclidiennes successives de 45269 par 16](assets/1-45269-divise-par-16-2-light-mode.png#only-light){width=25% align=right}
 ![Divisions euclidiennes successives de 45269 par 16](assets/1-45269-divise-par-16-2-dark-mode.png#only-dark){width=25% align=right}
 
@@ -880,9 +880,9 @@ On a obtenu les chiffres de l'écriture hexadécimale de $45269_{10}$, mais :war
 
 ??? Success "Réponse"
     
-	$142_{10} = 8E$
+	$142_{10} = 8E_{16}$
 
-	$3121309_{10} = 2FA09D_2$
+	$3121309_{10} = 2FA09D_{16}$
 
 
 
@@ -894,14 +894,14 @@ La traduction en Python est la même que pour le binaire, seulement il faut écr
 ``` py
 def dec_to_hex(n):
     """ int -> str
-	Renvoie l'écriture hexadécimale de l'entier n 
-	"""
-	mapping = '0123456789ABCDEF'
+    Renvoie l'écriture hexadécimale de l'entier n 
+    """
+    mapping = '0123456789ABCDEF'
     hexa = ''
     while n > 0:
-		hexa = mapping[n % 16] + hexa     
-		n = n // 16
-	return hexa
+        hexa = mapping[n % 16] + hexa     
+        n = n // 16
+    return hexa
    
 
 >>> dec_to_hex(45269)
@@ -910,11 +910,11 @@ def dec_to_hex(n):
 
 On peut traiter  séparément le cas ou `n` est égal à `0` en ajoutant au début de la fonction :
 ``` py
-	if n == 0: 
-		return '0'
+    if n == 0: 
+        return '0'
 ```
 
-En Python, la fonction `hex` permet d'écrire un nombre décimal en binaire :
+En Python, la fonction `hex` permet d'écrire un nombre décimal en hexadécimal :
 
 ``` py
 >>> hex(45269)
@@ -959,7 +959,7 @@ Les quatre opérations de base (addition, soustraction, multiplication et divisi
 	![Exemple d'addition posée en hexadécimal : CDE8B3 + FC1A25](assets/1-addition-hexadecimale-1-light-mode.png#only-light){width=15% align=right}
 	![Exemple d'addition posée en hexadécimal : CDE8B3 + FC1A25](assets/1-addition-hexadecimale-1-dark-mode.png#only-dark){width=15% align=right}
 
-	On aligne d'abord à gauche les chiffres hexadécimaux des deux nombres l'un au dessus de l'autre. Puis on commence par ajouter les deux chiffres les plus à droite, $3 + 5 = 8$, puis on continue vers la gauche, $B + 2 = D$ (car $11 + 2 = 13$ en décimal).
+	On aligne d'abord à droite les chiffres hexadécimaux des deux nombres l'un au dessus de l'autre. Puis on commence par ajouter les deux chiffres les plus à droite, $3 + 5 = 8$, puis on continue vers la gauche, $B + 2 = D$ (car $11 + 2 = 13$ en décimal).
 	
 	![Exemple d'addition posée en hexadécimal : CDE8B3 + FC1A25](assets/1-addition-hexadecimale-2-light-mode.png#only-light){width=15% align=left}
 	![Exemple d'addition posée en hexadécimal : CDE8B3 + FC1A25](assets/1-addition-hexadecimale-2-dark-mode.png#only-dark){width=15% align=left}
@@ -969,7 +969,7 @@ Les quatre opérations de base (addition, soustraction, multiplication et divisi
 	![Exemple d'addition posée en hexadécimal : CDE8B3 + FC1A25](assets/1-addition-hexadecimale-3-light-mode.png#only-light){width=15% align=right}
 	![Exemple d'addition posée en hexadécimal : CDE8B3 + FC1A25](assets/1-addition-hexadecimale-3-dark-mode.png#only-dark){width=15% align=right}
 	 
-	On ajoute les chiffres hexadécimaux suivants, avec cette retenue doit calculer $1 + E + 1$, c'est l'équivalent en décimal de $1 + 14 + 1 = 16$,  qui s'écrit $10$ en hexadécimal. On garde le $0$ et on ajoute une nouvelle retenue de $1$ encore à gauche.
+	On ajoute les chiffres hexadécimaux suivants, avec cette retenue on doit calculer $1 + E + 1$, c'est l'équivalent en décimal de $1 + 14 + 1 = 16$,  qui s'écrit $10$ en hexadécimal. On garde le $0$ et on ajoute une nouvelle retenue de $1$ encore à gauche.
 	 
 	![Exemple d'addition posée en hexadécimal : CDE8B3 + FC1A25](assets/1-addition-hexadecimale-4-light-mode.png#only-light){width=15% align=left}
 	![Exemple d'addition posée en hexadécimal : CDE8B3 + FC1A25](assets/1-addition-hexadecimale-4-dark-mode.png#only-dark){width=15% align=left}
@@ -984,7 +984,7 @@ Les quatre opérations de base (addition, soustraction, multiplication et divisi
 
 
 	!!! question "Exercice corrigé" 
-		Calculer les additions suivantes en binaire :
+		Calculer les additions suivantes en hexadécimal :
 
 		- $4A3 + E1C$
 		
@@ -1030,7 +1030,7 @@ Les quatre opérations de base (addition, soustraction, multiplication et divisi
 	![Exemple de soustraction posée en hexadécimal : F32A-2B48](assets/1-soustraction-hexa-3-light-mode.png#only-light){width=15% align=right}
 	![Exemple de soustraction posée en hexadécimal : F32A-2B48](assets/1-soustraction-hexa-3-dark-mode.png#only-dark){width=15% align=right}
 	
-	On continue la soustraction en remplaçant $B$ par $C$. Calculons $13 - C0$. Une fois de plus, il faut calculer $13-C$ et ajouter une retenue de $1$ au chiffre du bas à droite. :warning: Attention encore, en hexadécimal $13-C=7$ (car $13_{16}=19_{10}$, $C_{16}=12_{10}$ et $19 - 12 = 7$ en décimal) !
+	On continue la soustraction en remplaçant $B$ par $C$. Calculons $13 - C$. Une fois de plus, il faut calculer $13-C$ et ajouter une retenue de $1$ au chiffre du bas à droite. :warning: Attention encore, en hexadécimal $13-C=7$ (car $13_{16}=19_{10}$, $C_{16}=12_{10}$ et $19 - 12 = 7$ en décimal) !
 	
 
 	Il ne reste plus qu'à soustraire les deux derniers chiffres en remplaçant $2$ par $3$ : $F - 3 = C$ (car $15 - 3 = 12$ en décimal) pour obtenir le résultat final, $F32A-2B48 = C7E2$, c'est l'équivalent hexadécimal de $62 \space 250 - 11 \space 080=51 \space 170$ en décimal.
@@ -1039,7 +1039,7 @@ Les quatre opérations de base (addition, soustraction, multiplication et divisi
 
 
 	!!! question "Exercice corrigé" 
-		Calculer les additions suivantes en binaire :
+		Calculer les soustractions suivantes en hexadécimal :
 
 		- $8AD - 272$
 		
@@ -1071,13 +1071,13 @@ On peut généraliser l'écriture de nombre en base 2, 10 et 16 vue précédemme
 
 En base $b$, on utilise $b$ symboles, appelés chiffres, de valeurs allant de 0 à $b-1$ :
 
-- Pour les bases usuelles jusqu'à dix inclus, on utilise généralement les chiffres 0, 1, 2, 3, 4, 5, 6, 7, 8 et 9. 
+- Pour les bases usuelles jusqu'à dix inclus, on utilise généralement les chiffres 0, 1, 2, 3, 4, 5, 6, 7, 8 et 9 (jusqu'à $b-1$). 
 
 - Pour les bases entre 11 et 36, on utilise ces mêmes 10 chiffres et les chiffres suivants sont les lettres de l'alphabet en capitales dans l'ordre de A à Z. Par exemple, pour la base 16, les chiffres utilisés sont : 0, 1, 2, 3... 8, 9, A, B, C, D, E, F. Pour la base 36, on utilise les chiffres : 0,1, 2, 3...8, 9, A, B, C...X,Y, Z.
 
 - Pour les bases entre 37 et 62, on peut utiliser les 10 chiffres de 0 à 9, les lettres capitales, puis les lettres minuscules. Par exemple, pour la base 62, on peut utiliser les chiffres : 0,1, 2, 3...8, 9, A, B, C...X,Y, Z, a, b, c,...x, y, z. 
 
-- Et pour n'importe quelle base, on peut utiliser une notation sans lettres en séparant les chiffres par des points virgules. Par exemple, en base soixante, on peut utiliser les chiffres : 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13,..., 59. Dans ce cas on écrira par exemple $5112_{10}$  s'écrit en base 60 $(1; 25; 12 )_{60}$ (=$1 \times 60^2 + 25 \times 60^1 + 12 \times 60^0=5112$).
+- Et pour n'importe quelle base, on peut utiliser une notation sans lettres en séparant les chiffres par des points-virgules. Par exemple, en base soixante, on peut utiliser les chiffres : 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13,..., 59. Dans ce cas par exemple $5112_{10}$ s'écrit en base 60 $(1; 25; 12 )_{60}$ (=$1 \times 60^2 + 25 \times 60^1 + 12 \times 60^0=5112$).
 
 
 
@@ -1098,7 +1098,7 @@ En base $b$, on utilise $b$ symboles, appelés chiffres, de valeurs allant de 0 
 
 Comme pour le binaire et l'hexadécimal, on peut écrire un nombre en base $b$ en décimal en calculant la formule avec les puissances de $b$ et retrouver l'écriture en base $b$ d'un nombre décimal par une suite de divisions entières par $b$.
 
-Par exemple, on peut facilement calculer la valeur décimale de $6103$ en base $7$ : $6103_7 = 6 \times 7^3 + 1 \times 7^2 + 3 \times 7^0 = 2058 +  49 + 3 = 2110_{10}$
+Par exemple, on peut facilement calculer la valeur décimale de $6103$ en base $7$ : $6103_7 = 6 \times 7^3 + 1 \times 7^2 + 0 \times 7^1 + 3 \times 7^0 = 2058 +  49 + 3 = 2110_{10}$
 
 Réciproquement, on peut écrire $64_{10}$ en base 3 par une succession de divisions par 3 :
 ``` py
@@ -1135,7 +1135,7 @@ En utilisant les restes de divisions successives par $3$, en remontant à partir
 	Notons que H en base 19 est égal à 17 en base 10 ($A_{19}=10_{10}$, $B_{19}=11_{10}$, ..., $G_{19}=16_{10}$, et $H_{19}=17_{10}$).
 
 	On peut alors calculer : 
-	$7H3_{19} = 7 \times 19^2 +  17 \times 19^1 3 \times 19^0 = 2853_{10}$
+	$7H3_{19} = 7 \times 19^2 +  17 \times 19^1 + 3 \times 19^0 = 2853_{10}$
 
 	
 	
